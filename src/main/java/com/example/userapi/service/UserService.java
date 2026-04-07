@@ -20,7 +20,7 @@ public class UserService {
     public User create(CreateUserRequest request) {
 
         boolean exists = store.values().stream()
-                .anyMatch(u -> u.getUserId().equals(request.getUserId()));
+                .anyMatch(u -> u.getUser_id().equals(request.getUser_Id()));
 
         if (exists) {
             throw new IllegalArgumentException("user_id already exists");
@@ -30,9 +30,9 @@ public class UserService {
 
         User user = new User(
                 UUID.randomUUID(),
-                request.getUserId(),
+                request.getUser_Id(),
                 request.getPassword(),
-                request.getUserId(),
+                request.getUser_Id(),
                 null,
                 now,
                 now
@@ -42,9 +42,9 @@ public class UserService {
         return user;
     }
 
-    public User getByUserId(String userId) {
+    public User getByUserId(String user_id) {
         return store.values().stream()
-                .filter(u -> u.getUserId().equals(userId))
+                .filter(u -> u.getUser_id().equals(user_id))
                 .findFirst()
                 .orElseThrow(() -> new UserNotFoundException("No user found"));
     }
@@ -52,7 +52,7 @@ public class UserService {
     public User getByUserIdWithAuthentication(String pathUserId, String authUserId, String password) {
         User user = getByUserId(pathUserId);
 
-        if (!user.getUserId().equals(authUserId) || !user.getPassword().equals(password)) {
+        if (!user.getUser_id().equals(authUserId) || !user.getPassword().equals(password)) {
             throw new UnauthorizedException("Authentication failed");
         }
 
@@ -62,7 +62,7 @@ public class UserService {
     public User updateByUserId(String pathUserId, String authUserId, String authPassword, UpdateUserRequest request) {
         User user = getByUserId(pathUserId);
 
-        if (!user.getUserId().equals(authUserId) || !user.getPassword().equals(authPassword)) {
+        if (!user.getUser_id().equals(authUserId) || !user.getPassword().equals(authPassword)) {
             throw new UnauthorizedException("Authentication failed");
         }
 
@@ -70,7 +70,7 @@ public class UserService {
 
         if (request.getNickname() != null) {
             if (request.getNickname().isEmpty()) {
-                user.setNickname(user.getUserId());
+                user.setNickname(user.getUser_id());
             } else {
                 user.setNickname(request.getNickname());
             }

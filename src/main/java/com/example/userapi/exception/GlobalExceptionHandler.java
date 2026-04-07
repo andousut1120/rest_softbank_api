@@ -99,6 +99,6 @@ public class GlobalExceptionHandler {
     }
 
     private boolean isUserIdOrPassword(String fieldName) {
-        return "userId".equals(fieldName) || "password".equals(fieldName);
+        return "user_id".equals(fieldName) || "password".equals(fieldName);
     }
 }

@@ -32,16 +32,16 @@ public class UserController {
         );
     }
 
-    @GetMapping("/users/{userId}")
-    public ApiResponse<UserResponse> getByUserId(
-            @PathVariable String userId,
+    @GetMapping("/users/{user_id}")
+    public ApiResponse<UserResponse> getByUser_Id(
+            @PathVariable String user_id,
             @RequestHeader(value = "Authorization", required = false) String authorizationHeader) {
 
         Credentials credentials = parseBasicAuthorization(authorizationHeader);
 
         User user = service.getByUserIdWithAuthentication(
-                userId,
-                credentials.userId(),
+                user_id,
+                credentials.user_id(),
                 credentials.password()
         );
 
@@ -51,17 +51,17 @@ public class UserController {
         );
     }
 
-    @PatchMapping("/users/{userId}")
+    @PatchMapping("/users/{user_id}")
     public ApiResponse<UserResponse> updateByUserId(
-            @PathVariable String userId,
+            @PathVariable String user_id,
             @RequestHeader(value = "Authorization", required = false) String authorizationHeader,
             @RequestBody UpdateUserRequest request) {
 
         Credentials credentials = parseBasicAuthorization(authorizationHeader);
 
         User user = service.updateByUserId(
-                userId,
-                credentials.userId(),
+                user_id,
+                credentials.user_id(),
                 credentials.password(),
                 request
         );
@@ -79,7 +79,7 @@ public class UserController {
         Credentials credentials = parseBasicAuthorization(authorizationHeader);
 
         service.close(
-                credentials.userId(),
+                credentials.user_id(),
                 credentials.password()
         );
 
@@ -87,11 +87,11 @@ public class UserController {
     }
 
     private UserResponse toResponse(User user) {
-        String responseNickname = isBlank(user.getNickname()) ? user.getUserId() : user.getNickname();
+        String responseNickname = isBlank(user.getNickname()) ? user.getUser_id() : user.getNickname();
 
         return new UserResponse(
                 user.getId(),
-                user.getUserId(),
+                user.getUser_id(),
                 responseNickname,
                 user.getComment(),
                 user.getCreatedAt(),
@@ -113,14 +113,14 @@ public class UserController {
                 throw new UnauthorizedException("Authentication failed");
             }
 
-            String userId = decoded.substring(0, separatorIndex);
+            String user_id = decoded.substring(0, separatorIndex);
             String password = decoded.substring(separatorIndex + 1);
 
-            if (userId.isEmpty() || password.isEmpty()) {
+            if (user_id.isEmpty() || password.isEmpty()) {
                 throw new UnauthorizedException("Authentication failed");
             }
 
-            return new Credentials(userId, password);
+            return new Credentials(user_id, password);
         } catch (IllegalArgumentException e) {
             throw new UnauthorizedException("Authentication failed");
         }
@@ -130,6 +130,6 @@ public class UserController {
         return value == null || value.trim().isEmpty();
     }
 
-    private record Credentials(String userId, String password) {
+    private record Credentials(String user_id, String password) {
     }
 }

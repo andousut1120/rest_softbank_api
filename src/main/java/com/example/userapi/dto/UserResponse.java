@@ -6,7 +6,7 @@ import java.util.UUID;
 public class UserResponse {
 
     private UUID id;
-    private String userId;
+    private String user_id;
     private String nickname;
     private String comment;
     private OffsetDateTime createdAt;
@@ -15,10 +15,10 @@ public class UserResponse {
     public UserResponse() {
     }
 
-    public UserResponse(UUID id, String userId, String nickname, String comment,
+    public UserResponse(UUID id, String user_id, String nickname, String comment,
                         OffsetDateTime createdAt, OffsetDateTime updatedAt) {
         this.id = id;
-        this.userId = userId;
+        this.user_id = user_id;
         this.nickname = nickname;
         this.comment = comment;
         this.createdAt = createdAt;
@@ -33,12 +33,12 @@ public class UserResponse {
         this.id = id;
     }
 
-    public String getUserId() {
-        return userId;
+    public String getUser_Id() {
+        return user_id;
     }
 
-    public void setUserId(String userId) {
-        this.userId = userId;
+    public void setUser_Id(String user_id) {
+        this.user_id = user_id;
     }
 
     public String getNickname() {

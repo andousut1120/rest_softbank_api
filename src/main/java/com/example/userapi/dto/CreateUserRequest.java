@@ -10,15 +10,15 @@ public class CreateUserRequest {
     @NotBlank
     @Size(min = 6, max = 20)
     @Pattern(regexp = "^[a-zA-Z0-9]+$")
-    private String userId;
+    private String user_id;
 
     @NotBlank
     @Size(min = 8, max = 20)
     @Pattern(regexp = "^[\\x21-\\x7E]+$")
     private String password;
 
-    public String getUserId() { return userId; }
-    public void setUserId(String userId) { this.userId = userId; }
+    public String getUser_Id() { return user_id; }
+    public void setUser_Id(String user_id) { this.user_id = user_id; }
 
     public String getPassword() { return password; }
     public void setPassword(String password) { this.password = password; }

@@ -6,7 +6,7 @@ import java.util.UUID;
 public class User {
 
     private UUID id;              // 内部ID
-    private String userId;        // 外部ID（ユーザー指定）
+    private String user_id;        // 外部ID（ユーザー指定）
     private String password;
     private String nickname;
     private String comment;
@@ -15,11 +15,11 @@ public class User {
 
     public User() {}
 
-    public User(UUID id, String userId, String password,
+    public User(UUID id, String user_id, String password,
                 String nickname, String comment,
                 OffsetDateTime createdAt, OffsetDateTime updatedAt) {
         this.id = id;
-        this.userId = userId;
+        this.user_id = user_id;
         this.password = password;
         this.nickname = nickname;
         this.comment = comment;
@@ -30,8 +30,8 @@ public class User {
     public UUID getId() { return id; }
     public void setId(UUID id) { this.id = id; }
 
-    public String getUserId() { return userId; }
-    public void setUserId(String userId) { this.userId = userId; }
+    public String getUser_id() { return user_id; }
+    public void setUser_id(String user_id) { this.user_id = user_id; }
 
     public String getPassword() { return password; }
     public void setPassword(String password) { this.password = password; }
