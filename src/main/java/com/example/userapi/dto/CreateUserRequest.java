@@ -1,5 +1,6 @@
 package com.example.userapi.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -7,6 +8,7 @@ import jakarta.validation.constraints.Size;
 
 public class CreateUserRequest {
 
+    @JsonProperty("user_id")
     @NotBlank
     @Size(min = 6, max = 20)
     @Pattern(regexp = "^[a-zA-Z0-9]+$")
